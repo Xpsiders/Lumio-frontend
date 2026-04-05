@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { Analytics } from '@vercel/analytics/react'
 import type { AppDispatch, RootState } from './store'
 import { fetchMe } from './store/slices/authSlice'
 import { fetchCart } from './store/slices/cartSlice'
@@ -41,9 +42,11 @@ export default function App() {
   }, [isAuthenticated])
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
+    <>
+      <Analytics />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
 
           {/* Public routes — no login needed */}
           <Route path="/" element={<HomePage />} />
@@ -76,5 +79,6 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </>
   )
 }
